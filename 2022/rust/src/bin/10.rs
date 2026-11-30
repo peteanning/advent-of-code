@@ -3,6 +3,7 @@ use anyhow::Result;
 pub fn part_one_wrapper(input: &str) -> Option<i32> {
     part_one(input).unwrap_or(None)
 }
+
 pub fn part_one(input: &str)  -> Result<Option<i32>>{
     
     let mut x_register = 1;
@@ -15,21 +16,14 @@ pub fn part_one(input: &str)  -> Result<Option<i32>>{
             ("addx", n) => (2, n.parse()?),
             _ => anyhow::bail!("unknown instruction"),
         };
-        //println!("{}", line);
-        //println!("(cycle, inc) =  ({},{})", cycle, inc );
 
         for _ in 0..cycle {
             cycles += 1;
-          //  println!("cycles {}", cycles);
-
             if cycles % pointer == 0 {
-            //    println!("Signal Strength is {} * {} = {}", cycles, x_register, cycles * x_register);
                 signal_strength += cycles * x_register;
                 pointer += 40;
-              //  println!("Pointer {} signal_strength {}", pointer, signal_strength);
             }
         }
-        //println!("line {} x_register {} increment {}", line, x_register, inc);
         x_register += inc;
     }
     Ok(Some(signal_strength))

@@ -1,0 +1,10 @@
+name = "lean-advent-of-code-2025"
+version = "0.1.0"
+defaultTargets = ["lean-advent-of-code-2025"]
+
+[[lean_lib]]
+name = "LeanAdventOfCode2025"
+
+[[lean_exe]]
+name = "lean-advent-of-code-2025"
+root = "Main"
