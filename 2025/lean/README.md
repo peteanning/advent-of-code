@@ -10,7 +10,14 @@ Advent of Code 2025 in Lean 4, laid out like the Rust template used for 2021 and
 | `lake test` | Builds every day, which runs every `#guard` test against the example inputs |
 | `lake exe aoc2025 3` | Runs both parts of day 3 against `data/inputs/03.txt` and prints the answers with timings |
 
-To download inputs automatically, set `AOC_SESSION` to the value of the `session` cookie from adventofcode.com before running the scaffold script.
+To download inputs automatically, save the value of the `session` cookie from adventofcode.com in `~/.config/aoc/session`:
+
+```bash
+mkdir -p ~/.config/aoc && chmod 700 ~/.config/aoc
+pbpaste > ~/.config/aoc/session && chmod 600 ~/.config/aoc/session
+```
+
+The `AOC_SESSION` environment variable, if set, is used instead of the file. The cookie expires after a while; if downloads start failing, copy it again.
 
 ## Layout
 
