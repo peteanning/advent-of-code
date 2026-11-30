@@ -1,1 +1,4 @@
 /.lake
+# Puzzle inputs are personal; Advent of Code asks that they are not published.
+/data/inputs/*
+!/data/inputs/.gitkeep

@@ -1,9 +1,11 @@
 name = "aoc2025"
 version = "0.1.0"
 defaultTargets = ["aoc2025"]
+# `lake test` builds the Aoc library, which runs every `#guard` in every day.
+testDriver = "Aoc"
 
 [[lean_lib]]
-name = "LeanAdventOfCode2025"
+name = "Aoc"
 
 [[lean_exe]]
 name = "aoc2025"
